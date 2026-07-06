@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Mona ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Cairo',sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(180deg,#020111,#191621,#321450,#5d275d);
+position:relative;
+}
+
+/* Stars */
+
+.stars{
+position:absolute;
+width:100%;
+height:100%;
+overflow:hidden;
+}
+
+.star{
+position:absolute;
+background:white;
+border-radius:50%;
+animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+0%{
+opacity:.2;
+transform:scale(.8);
+}
+100%{
+opacity:1;
+transform:scale(1.4);
+}
+}
+
+/* Floating Hearts */
+
+.hearts{
+position:absolute;
+width:100%;
+height:100%;
+pointer-events:none;
+overflow:hidden;
+}
+
+.heart{
+position:absolute;
+bottom:-50px;
+font-size:25px;
+animation:float 10s linear infinite;
+}
+
+@keyframes float{
+0%{
+transform:translateY(0) rotate(0deg);
+opacity:1;
+}
+100%{
+transform:translateY(-120vh) rotate(360deg);
+opacity:0;
+}
+}
+
+/* Welcome Box */
+
+.box{
+width:360px;
+padding:35px;
+text-align:center;
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(15px);
+border:1px solid rgba(255,255,255,.2);
+border-radius:25px;
+box-shadow:0 0 40px rgba(255,105,180,.2);
+z-index:100;
+animation:fade 1.5s;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(30px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.box h1{
+color:white;
+font-size:38px;
+}
+
+.box h2{
+margin-top:15px;
+color:#ffd6e8;
+}
+
+.box p{
+margin-top:20px;
+color:#eee;
+line-height:1.8;
+}
+
+button{
+margin-top:30px;
+padding:15px 35px;
+border:none;
+border-radius:50px;
+font-size:18px;
+cursor:pointer;
+background:#ff4d88;
+color:white;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+background:#ff2166;
+}
+
+#envelope{
+display:none;
+position:absolute;
+width:600px;
+max-width:90vw;
+height:480px;
+max-height:80vh;
+background:#ff5c8d;
+border-radius:12px;
+box-shadow:0 15px 40px rgba(0,0,0,.4);
+overflow:hidden;
+z-index:200;
+}
+
+#cover{
+position:absolute;
+width:100%;
+height:100%;
+background:#ff3b73;
+clip-path:polygon(0 0,100% 0,50% 60%);
+}
+
+#paper{
+position:absolute;
+width:96%;
+height:94%;
+left:2%;
+top:3%;
+background:white;
+border-radius:10px;
+display:flex;
+justify-content:flex-start;
+align-items:center;
+flex-direction:column;
+padding:25px;
+overflow-y:auto;
+overflow-x:hidden;
+}
+
+#paper h2{
+color:#ff2166;
+font-size:26px;
+}
+
+#paper p{
+margin-top:15px;
+color:#444;
+text-align:center;
+font-size:18px;
+line-height:1.8;
+padding:0 10px;
+}
+
+#envelope.open #cover{
+display:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="hearts"></div>
+
+<div class="box" id="welcome">
+
+<h1>❤️ MY Honey Mona ❤️</h1>
+
+<h2>A Little Surprise For You</h2>
+
+<p>
+اضغطي الزر بالأسفل...
+قد يكون هناك شيء بسيط يرسم ابتسامة على وجهك 😊
+</p>
+
+<button onclick="start()">Open 💌</button>
+
+</div>
+
+<div id="envelope">
+
+<div id="cover"></div>
+
+<div id="paper">
+<h2>For My happiness Mona ❤️</h2>
+<p>This letter is waiting for you...</p>
+</div>
+
+</div>
+
+<script>
+
+// إنشاء النجوم
+const stars=document.querySelector(".stars");
+for(let i=0;i<120;i++){
+let s=document.createElement("div");
+s.className="star";
+let size=Math.random()*3+1;
+s.style.width=size+"px";
+s.style.height=size+"px";
+s.style.left=Math.random()*100+"%";
+s.style.top=Math.random()*100+"%";
+s.style.animationDelay=Math.random()*2+"s";
+stars.appendChild(s);
+}
+
+// إنشاء القلوب
+const hearts=document.querySelector(".hearts");
+for(let i=0;i<35;i++){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"%";
+h.style.fontSize=(18+Math.random()*25)+"px";
+h.style.animationDuration=(6+Math.random()*6)+"s";
+h.style.animationDelay=Math.random()*8+"s";
+hearts.appendChild(h);
+}
+
+const messageArabic = `منى ❤️
+
+عارف إن فيه أيام بتكون تقيلة،
+وفيه لحظات التعب و الارهاق و الزعل فيها بيغطي على كل حاجة.
+
+بس صدقيني...
+كل حاجة صعبة بتعدي.
+
+إنتِ أقوى بكتير مما تتخيلي،
+ومتخليش أي يوم وحش يخليكِ تفقدي الأمل.
+
+وأيًا كان اللي مضايقك...
+أنا جنبك،
+وهفضل أدعيلك وأتمنى أشوف ابتسامتك دايمًا.
+
+🌹❤️`;
+
+const messageEnglish = `My Darling Mona ❤️
+
+I know life can be difficult sometimes.
+
+But please...
+Don't lose hope.
+
+Every storm eventually passes,
+and brighter days always come.
+
+You're much stronger than you think.
+
+No matter what happens,
+I'm here for you & .
+still love you and will always be by your side.
+Keep smiling. ❤️`;
+
+const paper=document.getElementById("paper");
+const title=paper.querySelector("h2");
+const oldText=paper.querySelector("p");
+
+function showText(text,element){
+element.innerHTML=text.replace(/\n/g,"<br>");
+showContinue();
+}
+
+function start(){
+document.getElementById("welcome").style.display="none";
+document.getElementById("envelope").style.display="block";
+document.getElementById("envelope").classList.add("open");
+
+title.innerHTML="💌 A Letter For Mona";
+showText(messageArabic + "\n\n----------------------\n\n" + messageEnglish,oldText);
+}
+
+function showContinue(){
+let btn=document.createElement("button");
+btn.innerHTML="Continue ❤️";
+btn.style.marginTop="25px";
+btn.onclick=nextPage;
+paper.appendChild(btn);
+}
+
+function nextPage(){
+document.body.innerHTML=`
+<div style="
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+overflow:hidden;
+text-align:center;
+font-family:Cairo;
+">
+<h1 style="font-size:60px;color:#ff2d75">❤️ Mona ❤️</h1>
+<p style="
+font-size:24px;
+max-width:700px;
+padding:20px;
+line-height:2;
+color:#333;
+">
+مهما كانت الأيام صعبة...
+افتكري إن فيه أمل دايمًا.
+وأتمنى أشوفك مبسوطة كل يوم.
+ضحكتك بترد روحي 
+<br><br>
+Never stop believing in yourself.
+I'm always here for you& love you 
+🌹❤️
+</p>
+<h2 style="margin-top:30px;color:#ff2d75">Keep Smiling 😊</h2>
+</div>
+`;
+createConfetti();
+}
+
+function createConfetti(){
+for(let i=0;i<200;i++){
+let c=document.createElement("div");
+c.innerHTML=Math.random()>0.5?"❤️":"🌸";
+c.style.position="fixed";
+c.style.left=Math.random()*100+"vw";
+c.style.top="-50px";
+c.style.fontSize=(15+Math.random()*20)+"px";
+c.style.transition="6s linear";
+document.body.appendChild(c);
+setTimeout(()=>{
+c.style.transform=`translateY(${window.innerHeight+200}px) rotate(${720*Math.random()}deg)`;
+},50);
+}
+}
+
+</script>
+</body>
+</html>
